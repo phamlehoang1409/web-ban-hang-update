@@ -1,0 +1,924 @@
+/* ==========================================================================
+   1. BIẾN TOÀN CỤC & THIẾT LẬP NỀN TẢNG (CORE SYSTEM)
+   ========================================================================== */
+:root {
+    --primary: #dfb76c;
+    --primary-hover: #cfab60;
+    --bg-dark: #050507;
+    --bg-surface: #0b0b0f;
+    --bg-primary: #111116;
+    --border: #1f1f27;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Hiệu ứng chuyển cảnh trang */
+.page-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark);
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+.page-overlay.trigger {
+    opacity: 1;
+}
+
+.page-section {
+    display: none;
+    padding: 40px 4%;
+    min-height: calc(100vh - 80px);
+}
+.page-section.active {
+    display: block;
+}
+
+/* Animation mượt mà */
+.animation-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.scale-up-center {
+    animation: scaleUp 0.3s cubic-bezier(0.39, 0.575, 0.565, 1) both;
+}
+@keyframes scaleUp {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ==========================================================================
+   2. THANH HEADER ĐIỀU HƯỚNG TRÊN CÙNG
+   ========================================================================== */
+header {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+header .logo {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--text-main);
+}
+
+header nav {
+    display: flex;
+    gap: 20px;
+}
+
+header .nav-link {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+}
+header .nav-link:hover, 
+header .nav-link.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-badge {
+    border: 1px solid #10ac84;
+    color: #10ac84;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cart-icon {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    border: 1px solid var(--primary);
+    padding: 6px 14px;
+    transition: var(--transition-smooth);
+}
+.cart-icon:hover {
+    background: var(--primary);
+    color: #000;
+}
+
+/* ==========================================================================
+   3. TRANG CHỦ & TRANG BANNER ĐỒ AN ĐÊM
+   ========================================================================== */
+.banner {
+    padding: 120px 4%;
+    text-align: center;
+    background: linear-gradient(rgba(5, 5, 7, 0.8), rgba(5, 5, 7, 0.95)), 
+                url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200') center/cover;
+    border: 1px solid var(--border);
+}
+
+.banner h1 {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+.banner p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.cta-btn {
+    background: var(--primary);
+    color: #000;
+    border: none;
+    padding: 12px 30px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.cta-btn:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 4px 20px rgba(223, 183, 108, 0.3);
+}
+
+/* ==========================================================================
+   4. BỘ LỌC VÀ LƯỚI SẢN PHẨM (MENU GRID)
+   ========================================================================== */
+.filter-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.filter-bar input, 
+.filter-bar select {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 12px 15px;
+    font-size: 13px;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+.filter-bar input { flex: 1; }
+.filter-bar select { width: 180px; }
+.filter-bar input:focus, 
+.filter-bar select:focus {
+    border-color: var(--primary);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 15px;
+    transition: var(--transition-smooth);
+    text-align: center;
+}
+.product-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.product-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.product-price {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.add-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.add-btn:hover {
+    background: var(--text-main);
+    color: #000;
+    border-color: var(--text-main);
+}
+
+/* ==========================================================================
+   5. HỆ THỐNG ĐÁNH GIÁ MÓN ĂN TRỰC TUYẾN (REVIEWS)
+   ========================================================================== */
+.reviews-section-wrapper {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    text-align: left;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.review-comment-item {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg-dark);
+    padding: 8px 12px;
+    margin-bottom: 5px;
+    border-left: 2px solid var(--primary);
+}
+.review-comment-item strong {
+    color: var(--primary);
+}
+
+.review-input-box {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+}
+.review-input-box select,
+.review-input-box input {
+    width: 100%;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 12px;
+    font-size: 13px;
+    outline: none;
+    margin-bottom: 12px;
+}
+.review-input-box select:focus,
+.review-input-box input:focus {
+    border-color: var(--primary);
+}
+
+/* ==========================================================================
+   6. COMBO VÀ KHU VỰC TIỆN ÍCH KHUYẾN MÃI
+   ========================================================================== */
+.combo-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.combo-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    text-align: center;
+}
+.combo-card h3 {
+    color: var(--primary);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.combo-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+.combo-price {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.utility-box {
+    max-width: 500px;
+    margin: 40px auto;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 40px;
+    text-align: center;
+}
+
+.wheel-container {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 4px dashed var(--primary);
+    margin: 30px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spin-btn {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: none;
+    color: #000;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.spin-btn:hover {
+    transform: scale(1.05);
+}
+
+#wheelResult {
+    margin-top: 15px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   7. FORM ĐĂNG KÝ THÀNH VIÊN & THANH TOÁN (FORMS & AUTH)
+   ========================================================================== */
+.auth-container, 
+.checkout-container, 
+.track-box {
+    max-width: 460px;
+    margin: 30px auto;
+}
+
+.auth-box, 
+.checkout-form {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 35px 30px;
+}
+
+.auth-box h2, 
+.checkout-container h2, 
+.track-box h2 {
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.auth-box input, 
+.checkout-form input, 
+.checkout-form select, 
+.checkout-form textarea, 
+.track-box input {
+    width: 100%;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 12px 15px;
+    font-size: 13px;
+    outline: none;
+    transition: var(--transition-smooth);
+    margin-bottom: 15px;
+}
+.auth-box input:focus, 
+.checkout-form input:focus, 
+.checkout-form select:focus, 
+.checkout-form textarea:focus, 
+.track-box input:focus {
+    border-color: var(--primary);
+}
+
+.checkout-form textarea {
+    height: 80px;
+    resize: none;
+}
+
+.submit-order-btn {
+    width: 100%;
+    background: var(--primary);
+    color: #000;
+    border: none;
+    padding: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.submit-order-btn:hover {
+    background: var(--primary-hover);
+}
+
+.otp-zone {
+    background: var(--bg-primary);
+    padding: 15px;
+    border: 1px solid var(--border);
+}
+
+.sms-simulation {
+    background: #000;
+    border-left: 2px solid #ff9f43;
+    padding: 10px;
+    font-size: 12px;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.track-result {
+    display: none;
+    margin-top: 25px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    font-size: 13px;
+}
+.track-result p {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+.track-result p:last-of-type { border-bottom: none; }
+
+.btn-cancel-order {
+    background: transparent;
+    border: 1px solid #ee5253;
+    color: #ee5253;
+    padding: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+    transition: var(--transition-smooth);
+}
+.btn-cancel-order:hover {
+    background: #ee5253;
+    color: #fff;
+}
+
+/* ==========================================================================
+   8. GIỎ HÀNG SIDEBAR & OVERLAY NỀN
+   ========================================================================== */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -360px;
+    width: 360px;
+    height: 100%;
+    background: var(--bg-surface);
+    border-left: 1px solid var(--border);
+    z-index: 1001;
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-sidebar h3 {
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.close-cart {
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+#cartItems {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.cart-summary {
+    background: var(--bg-primary);
+    padding: 15px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+.cart-summary p {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+.cart-summary h4 {
+    display: flex;
+    justify-content: space-between;
+    color: var(--primary);
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.checkout-btn {
+    width: 100%;
+    background: var(--primary);
+    color: #000;
+    border: none;
+    padding: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.backdrop-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    display: none;
+}
+.backdrop-overlay.active {
+    display: block;
+}
+
+/* ==========================================================================
+   9. KHUNG BONG BÓNG CHAT FLOATING XUYÊN ĐÊM (CUSTOMER SIDE)
+   ========================================================================== */
+.chat-floating-widget {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 320px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    z-index: 1000;
+}
+
+.chat-header {
+    background: var(--primary);
+    color: #000;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-notif-badge {
+    background: #ee5253;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.chat-body {
+    display: flex;
+    flex-direction: column;
+    height: 340px;
+    background: #0d0d12;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.msg-bubble {
+    max-width: 80%;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.msg-user {
+    align-self: flex-end;
+    background: var(--primary);
+    color: #000;
+}
+
+.msg-admin {
+    align-self: flex-start;
+    background: #1f1f29;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+}
+
+.chat-input-area {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-surface);
+}
+
+.chat-input-area input {
+    flex: 1;
+    margin: 0;
+    padding: 10px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    color: #fff;
+    font-size: 13px;
+}
+
+.chat-input-area button {
+    background: var(--primary);
+    color: #000;
+    border: none;
+    padding: 0 15px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   10. BẢNG ĐIỀU HÀNH TRUNG TÂM ADMIN (ADMIN SPECIAL PANEL)
+   ========================================================================== */
+.admin-grid-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 30px;
+}
+
+.admin-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+.admin-box h3 {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-left: 3px solid var(--primary);
+    padding-left: 10px;
+    color: var(--text-main);
+}
+
+.admin-manage-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.item-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.price-input-wrapper {
+    display: flex;
+    align-items: center;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    padding: 0 8px;
+    height: 34px;
+}
+.price-input-wrapper input {
+    width: 60px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    text-align: right;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+}
+.price-input-wrapper .unit {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+.admin-action-btn {
+    border: none;
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+.admin-action-btn.btn-save { background: #10ac84; color: #fff; }
+.admin-action-btn.btn-delete { background: #ee5253; color: #fff; }
+
+.admin-user-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    padding: 12px 15px;
+    margin-bottom: 10px;
+}
+
+.chat-thread-tab {
+    padding: 14px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.chat-thread-tab:hover, 
+.chat-thread-tab.active {
+    background: #15151e;
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   11. BỘ ĐIỀU CHỈNH ĐỘ TƯƠNG THÍCH MÀN HÌNH DI ĐỘNG (RESPONSIVE)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 15px;
+        gap: 12px;
+    }
+
+    header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+    }
+
+    header .nav-link {
+        font-size: 12px;
+        padding: 4px 6px;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 5px;
+    }
+
+    .banner {
+        padding: 60px 15px;
+    }
+    .banner h1 { font-size: 24px; }
+    .banner p { font-size: 12px; }
+
+    .filter-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .filter-bar input, 
+    .filter-bar select {
+        width: 100% !important;
+    }
+
+    /* Chia chuẩn 2 cột lướt món ăn cực mượt trên điện thoại */
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+    .product-card { padding: 10px !important; }
+    .product-img { height: 130px !important; }
+    .product-title { font-size: 13px !important; }
+    .product-price { font-size: 14px !important; }
+    .add-btn { padding: 8px; font-size: 11px !important; }
+    .reviews-section-wrapper { max-height: 80px; }
+
+    .combo-list { grid-template-columns: 1fr; gap: 15px; }
+
+    .cart-sidebar {
+        width: 100% !important;
+        right: -100%;
+    }
+
+    .auth-box, 
+    .checkout-form, 
+    .track-box {
+        width: 100% !important;
+        padding: 25px 20px !important;
+    }
+
+    .chat-floating-widget {
+        bottom: 15px;
+        right: 15px;
+        width: calc(100% - 30px);
+        max-width: 340px;
+    }
+    .chat-body { height: 280px; }
+
+    /* Admin View Mobile */
+    .admin-grid-layout {
+        grid-template-columns: 1fr !important;
+    }
+    .admin-chat-layout {
+        flex-direction: column;
+        height: 420px;
+    }
+    #adminChatThreadsList {
+        width: 100% !important;
+        height: 80px;
+        border-right: none !important;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        overflow-x: auto;
+    }
+    .chat-thread-tab {
+        display: inline-block;
+        border-bottom: none !important;
+        border-right: 1px solid var(--border);
+        white-space: nowrap;
+    }
+}

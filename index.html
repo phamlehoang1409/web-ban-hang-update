@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cú Đêm Quán v7.5 - Hệ Thống Đánh Giá & Đồng Bộ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="pageOverlay" class="page-overlay"></div>
+
+    <header>
+        <div class="logo" onclick="switchPage('homePage')" style="cursor: pointer;">🦉 CÚ ĐÊM QUÁN</div>
+        <nav>
+            <span class="nav-link active" onclick="switchPage('homePage')">Trang Chủ</span>
+            <span class="nav-link" onclick="switchPage('menuPage')">Thực Đơn</span>
+            <span class="nav-link" onclick="switchPage('comboPage')">Combo Tiết Kiệm</span>
+            <span class="nav-link" onclick="switchPage('offersPage')">Khuyến Mãi</span>
+            <span class="nav-link" onclick="switchPage('trackPage')">Tra Cứu Đơn</span>
+            <span class="nav-link" onclick="switchPage('accountPage')" id="accountTab">Đăng Ký</span>
+            <a href="https://www.facebook.com/phamhoang140906?locale=vi_VN" target="_blank" class="nav-link" style="text-decoration: none; color: #4267B2;">Fanpage FB</a>
+        </nav>
+        <div class="header-right">
+            <div class="status-badge" id="shopStatus">Đang mở cửa</div>
+            <div class="cart-icon" onclick="toggleCart()">🛒 Giỏ (<span id="cartCount">0</span>)</div>
+        </div>
+    </header>
+
+    <section id="homePage" class="page-section active animation-fade-in">
+        <div class="banner">
+            <h1>CƠN SỐT ĐỒ ĂN ĐÊM - SHIP XUYÊN MÀN ĐÊM</h1>
+            <p>Cam kết đồ ăn nóng hổi giao tận tay trong 20 phút • Nhận xét đánh giá realtime</p>
+            <button class="cta-btn" onclick="switchPage('menuPage')">Xem Menu Ngay</button>
+        </div>
+    </section>
+
+    <section id="menuPage" class="page-section animation-fade-in">
+        <div class="filter-bar">
+            <input type="text" id="searchInp" placeholder="Tìm món ăn đêm..." oninput="filterProducts()">
+            <select id="categoryFilter" onchange="filterProducts()">
+                <option value="all">Tất cả danh mục</option>
+                <option value="mon-kho">Món khô / Ăn vặt</option>
+                <option value="mon-nuoc">Món nước / Ăn no</option>
+                <option value="do-uong">Đồ uống / Trà sữa</option>
+            </select>
+            <select id="priceFilter" onchange="filterProducts()">
+                <option value="all">Mọi mức giá</option>
+                <option value="low">Dưới 35.000đ</option>
+                <option value="high">Trên 35.000đ</option>
+            </select>
+        </div>
+        <div class="menu-grid" id="menuContainer"></div>
+    </section>
+
+    <section id="comboPage" class="page-section animation-fade-in">
+        <h2>🍱 Combo Tiết Kiệm Khung Giờ Cày Đêm</h2>
+        <div class="combo-list">
+            <div class="combo-card">
+                <h3>Combo 1: Cú Đêm Cày Game</h3>
+                <p>1 Mì trộn muối ớt + 1 Trà sữa trân châu lớn</p>
+                <div class="combo-price">Giá: 65.000đ</div>
+                <button class="add-btn" onclick="addComboToCart('Combo Cú Đêm Cày Game', 65000)">Thêm Combo</button>
+            </div>
+            <div class="combo-card">
+                <h3>Combo 2: Bạn Nhậu Đêm Muộn</h3>
+                <p>1 Chân gà sả tắc + 1 Khoai tây lắc phô mai + 1 Coca</p>
+                <div class="combo-price">Giá: 80.000đ</div>
+                <button class="add-btn" onclick="addComboToCart('Combo Bạn Nhậu Đêm Muộn', 80000)">Thêm Combo</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="offersPage" class="page-section animation-fade-in">
+        <div class="utility-box">
+            <h2>🎯 Vòng Quay Cú Đêm</h2>
+            <div class="wheel-container">
+                <button class="spin-btn" onclick="spinWheel()">QUAY NGAY</button>
+            </div>
+            <p id="wheelResult"></p>
+        </div>
+    </section>
+
+    <section id="accountPage" class="page-section animation-fade-in">
+        <div class="auth-container">
+            <div id="authForm" class="auth-box">
+                <h2>Đăng Ký Thành Viên Cú Đêm</h2>
+                <div class="input-group">
+                    <label>Họ và tên của bạn:</label>
+                    <input type="text" id="regName" placeholder="Nhập họ tên...">
+                </div>
+                <div class="input-group">
+                    <label>Số điện thoại:</label>
+                    <input type="text" id="regPhone" placeholder="Nhập số điện thoại...">
+                </div>
+                <button class="cta-btn" style="width: 100%;" onclick="sendOTP()">GỬI MÃ XÁC THỰC OTP</button>
+
+                <div id="otpVerificationZone" class="otp-zone" style="display: none; margin-top: 25px; padding-top: 20px; border-top: 1px dashed #333;">
+                    <div class="sms-simulation" id="smsBox"></div>
+                    <label style="display: block; margin-bottom: 8px;">Nhập mã OTP gồm 4 số:</label>
+                    <input type="text" id="otpInput" placeholder="Nhập 4 số..." style="text-align: center; font-size: 20px; letter-spacing: 5px;">
+                    <button class="submit-order-btn" style="width: 100%; margin-top: 10px;" onclick="verifyOTP()">XÁC NHẬN KÍCH HOẠT</button>
+                </div>
+            </div>
+
+            <div id="loggedInDashboard" class="auth-box scale-up-center" style="display: none; text-align: center;">
+                <h2>Chào mừng Cú Đêm trở lại!</h2>
+                <div style="font-size: 64px; margin: 20px 0;">🦉</div>
+                <p style="font-size: 18px; margin-bottom: 10px;">Xin chào: <strong id="userDisplayName" style="color: #dfb76c;"></strong></p>
+                <p style="font-size: 14px; color: #94a3b8; margin-bottom: 5px;">Số điện thoại: <span id="userDisplayPhone"></span></p>
+                <button class="add-btn" style="background-color: #ee5253; color: white; border: none;" onclick="logout()">Đăng Xuất Tài Khoản</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="checkoutPage" class="page-section animation-fade-in">
+        <div class="checkout-container">
+            <h2>Thông Tin Đặt Hàng & Giao Đêm</h2>
+            <div class="checkout-form">
+                <label>Họ và tên người nhận:</label>
+                <input type="text" id="orderName" readonly>
+                <label>Số điện thoại:</label>
+                <input type="text" id="orderPhone" readonly>
+                <label>Địa chỉ nhận đồ ăn:</label>
+                <input type="text" id="orderAddress" placeholder="Số nhà, tên đường, quận...">
+                <label>Ghi chú cho Shipper:</label>
+                <textarea id="orderNote" placeholder="Ví dụ: Đến nơi gọi điện, đừng bấm chuông..."></textarea>
+                <label>Phương thức thanh toán:</label>
+                <select id="paymentMethod">
+                    <option value="cod">Tiền mặt khi nhận hàng (COD)</option>
+                </select>
+                <button class="submit-order-btn" onclick="placeOrder()">XÁC NHẬN ĐẶT ĐƠN</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="trackPage" class="page-section animation-fade-in">
+        <div class="track-box">
+            <h2>Tra Cứu Trạng Thái Đơn Hàng</h2>
+            <input type="text" id="trackPhone" placeholder="Nhập số điện thoại đặt hàng...">
+            <button class="cta-btn" onclick="trackOrder()">Tìm kiếm</button>
+            <div id="trackResult" class="track-result"></div>
+        </div>
+    </section>
+
+    <aside class="cart-sidebar" id="cartSidebar">
+        <h3>Giỏ Hàng <span class="close-cart" onclick="toggleCart()">×</span></h3>
+        <div id="cartItems"></div>
+        <div class="cart-summary">
+            <p>Tạm tính: <span id="subtotal">0</span>đ</p>
+            <p>Phí ship đêm: <span id="shippingFee">15000</span>đ</p>
+            <hr>
+            <h4>Tổng cộng: <span id="totalPrice">0</span>đ</h4>
+        </div>
+        <button class="checkout-btn" onclick="goToCheckout()">Tiến Hành Thanh Toán</button>
+    </aside>
+
+    <div class="chat-floating-widget" id="chatWidget">
+        <div class="chat-header" onclick="toggleChatWindow()">
+            <span>💬 Trò chuyện với Quán</span>
+            <span id="chatNotifCount" class="chat-notif-badge" style="display: none;">0</span>
+        </div>
+        <div class="chat-body" id="chatBody" style="display: none;">
+            <div id="chatMessagesContainer" class="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInputMessage" placeholder="Nhập tin nhắn thức đêm..." onkeypress="handleChatKeyPress(event)">
+                <button onclick="userSendChatMessage()">Gửi</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="backdropOverlay" class="backdrop-overlay" onclick="toggleCart()"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

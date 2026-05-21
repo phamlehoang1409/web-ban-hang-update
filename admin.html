@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Điều Hành Trung Tâm - Cú Đêm Quán Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-color: #050507;">
+    <header style="border-bottom: 2px solid #ee5253;">
+        <div class="logo" onclick="window.location.href='index.html'" style="color: #ee5253; letter-spacing: 1px; cursor: pointer;">⚙️ HỆ THỐNG BẾP TRUNG TÂM ADMIN</div>
+        <nav>
+            <span class="nav-link active" style="color: #ee5253; margin-right: 15px;">Bảng Điều Khiển Realtime</span>
+            <button onclick="window.location.href='index.html'" style="background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 6px 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: var(--transition-smooth);">Xem Trang Thực Đơn 🦉</button>
+        </nav>
+        <div class="status-badge" style="border-color: #ee5253; color: #ee5253;">Quyền tối cao</div>
+    </header>
+
+    <div style="padding: 40px 4%;">
+        <div class="admin-grid-layout" style="grid-template-columns: 1.1fr 1fr; gap: 30px;">
+            
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                <div class="admin-box">
+                    <h3>➕ Thêm Món Ăn Mới Vào Thực Đơn</h3>
+                    <div class="checkout-form" style="padding: 20px 0; background: transparent; border: none; box-shadow: none;">
+                        <input type="text" id="adminProdName" placeholder="Tên món ăn vặt...">
+                        <input type="text" id="adminProdPrice" placeholder="Giá tiền (ví dụ: 30000)...">
+                        <select id="adminProdCat">
+                            <option value="mon-kho">Món khô / Ăn vặt</option>
+                            <option value="mon-nuoc">Món nước / Ăn no</option>
+                            <option value="do-uong">Đồ uống / Trà sữa</option>
+                        </select>
+                        <input type="text" id="adminProdImg" placeholder="URL Hình Ảnh Món Ăn (Nhập Link)...">
+                        <button class="submit-order-btn" style="background-color: #ee5253;" onclick="adminAddNewProduct()">Phát Hành Món Mới</button>
+                    </div>
+
+                    <h3 style="margin-top: 40px;">✏️ Quản Lý & Sửa Giá Món Ăn</h3>
+                    <div id="adminProductManageContainer" style="margin-top: 20px;"></div>
+                </div>
+
+                <div class="admin-box">
+                    <h3>📦 Danh Sách Đơn Hàng Đang Chờ Duyệt</h3>
+                    <div id="adminOrdersContainer" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                <div class="admin-box" style="border-color: #3b82f6;">
+                    <h3 style="color: #3b82f6;">💬 Trung Tâm Hỗ Trợ Khách Hàng Chực Đêm</h3>
+                    <div class="admin-chat-layout" style="display: flex; height: 350px; margin-top: 20px; border: 1px solid var(--border); background: #0b0b0d;">
+                        <div id="adminChatThreadsList" style="width: 150px; border-right: 1px solid var(--border); overflow-y: auto; background: #111115;"></div>
+                        <div style="flex: 1; display: flex; flex-direction: column; background: #13131a;">
+                            <div id="adminChatCurrentHeader" style="padding: 10px; font-size: 11px; text-transform: uppercase; border-bottom: 1px solid var(--border); color: #dfb76c;">Chọn phòng chat...</div>
+                            <div id="adminChatMessagesContainer" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;"></div>
+                            <div style="display: flex; padding: 10px; border-top: 1px solid var(--border); gap: 8px;">
+                                <input type="text" id="adminChatInput" placeholder="Trả lời khách..." style="margin:0; padding:10px;" onkeypress="handleAdminChatKeyPress(event)">
+                                <button class="submit-order-btn" style="width:60px; margin:0; padding:10px; background:#3b82f6;" onclick="adminSendReplyMessage()">Gửi</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-box">
+                    <h3>👤 Quản Lý Danh Sách Khách Hàng (Users)</h3>
+                    <div id="adminUsersContainer" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
